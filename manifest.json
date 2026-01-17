@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "AI Order Filler cho Pancake",
+  "version": "1.0",
+  "permissions": [
+    "activeTab",  
+    "scripting",  
+    "storage"     
+  ],
+  "host_permissions": [
+    "https://*.pancake.vn/*", 
+    "https://api.openai.com/*", 
+    "https://generativelanguage.googleapis.com/*" 
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.pancake.vn/*"], 
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
